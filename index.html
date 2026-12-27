@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Tack: o Teams com o jeito do Slack</title>
-<meta name="description" content="Microsoft Teams num app nativo e rápido para Mac, com a cara do Slack. Código aberto, não oficial.">
-<meta property="og:title" content="Tack">
-<meta property="og:description" content="O Teams com o jeito do Slack. App nativo para Mac, de código aberto. Não oficial.">
+<meta name="description" content="Seus canais, chats e threads do Microsoft Teams num app nativo para Mac, com a cara do Slack. Grátis, de código aberto e não oficial.">
+<meta property="og:title" content="Tack: o Teams com o jeito do Slack">
+<meta property="og:description" content="App nativo para Mac. Grátis, de código aberto e não oficial.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tackdesktop.github.io/">
 <meta property="og:image" content="https://tackdesktop.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#150a19">
 <link rel="canonical" href="https://tackdesktop.github.io/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon.png" type="image/png">
@@ -29,11 +29,11 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#main"><img src="icon.svg" alt="" width="28" height="28">Tack</a>
+    <a class="brand" href="#main"><img src="icon.svg" alt="" width="30" height="30">Tack</a>
     <nav>
-      <a href="#features"><span lang="pt-BR">O que faz</span><span lang="en">Features</span></a>
+      <a href="#see"><span lang="pt-BR">Por dentro</span><span lang="en">Inside</span></a>
+      <a href="#next"><span lang="pt-BR">Em andamento</span><span lang="en">In progress</span></a>
       <a href="#data"><span lang="pt-BR">Seus dados</span><span lang="en">Your data</span></a>
-      <a href="#install"><span lang="pt-BR">Instalar</span><span lang="en">Install</span></a>
       <a href="#news"><span lang="pt-BR">Novidades</span><span lang="en">What's new</span></a>
     </nav>
     <span class="grow"></span>
@@ -43,82 +43,113 @@
 </header>
 
 <main id="main">
-  <section class="hero wrap">
-    <h1><span lang="pt-BR">O Teams, com o jeito do Slack.</span><span lang="en">Teams, the way Slack feels.</span></h1>
-    <p class="lead"><span lang="pt-BR">Tack é um app nativo e leve para o Mac. Seus canais, chats e threads do Microsoft Teams, com a barra lateral, os atalhos e a velocidade de quem se acostumou com o Slack.</span><span lang="en">Tack is a light, native Mac app. Your Microsoft Teams channels, chats and threads, with the sidebar, shortcuts and speed you know from Slack.</span></p>
-    <div class="actions">
-      <a class="btn main" href="#install"><span lang="pt-BR">Instalar no Mac</span><span lang="en">Install on a Mac</span></a>
-      <a class="btn quiet" href="https://github.com/tackdesktop/tack"><span lang="pt-BR">Ver o código</span><span lang="en">See the code</span></a>
+  <section class="hero">
+    <div class="wrap">
+      <svg class="mark" viewBox="180 190 660 640" width="112" height="108" aria-hidden="true"><g fill="none" stroke-width="156" stroke-linecap="round"><path class="p1" d="M288 300H465" stroke="#7a7ef0"/><path class="p2" d="M655 300H736" stroke="#1fb89a"/><path class="p3" d="M465 490V728" stroke="#f2606a"/></g><circle class="p4" cx="655" cy="490" r="78" fill="#f6b03c"/></svg>
+      <h1><span lang="pt-BR">O Teams, com o&nbsp;jeito do&nbsp;Slack.</span><span lang="en">Teams, the way Slack&nbsp;feels.</span></h1>
+      <p class="lead"><span lang="pt-BR">Seus canais, chats e threads do trabalho num app nativo para Mac que responde na hora. Mesma conta, mesmas conversas.</span><span lang="en">Your work channels, chats and threads in a native Mac app that answers at once. Same account, same conversations.</span></p>
+      <div class="cmd"><code>curl -fsSL https://github.com/tackdesktop/tack/releases/latest/download/install.sh | bash</code><button class="btn main copy" type="button"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></button></div><p class="copied" role="status"></p>
+      <p class="note" id="version"><span lang="pt-BR">Grátis e de código aberto. Não oficial.</span><span lang="en">Free and open source. Unofficial.</span></p>
     </div>
-    <p class="note" id="version"><span lang="pt-BR">Código aberto, licença MIT. Não oficial.</span><span lang="en">Open source, MIT license. Unofficial.</span></p>
-    <figure class="shot">
-      <picture><source srcset="img/tack-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/tack-light.webp" width="1600" height="1066" alt="Tack: channels and direct messages on the left, a conversation with reactions and replies on the right. The company and the people are made up."></picture>
-      <figcaption><span lang="pt-BR">Empresa e pessoas inventadas.</span><span lang="en">A made-up company and people.</span></figcaption>
-    </figure>
+    <div class="wrap stage"><div class="win big"><i></i><i></i><i></i><img src="img/main.webp" width="2000" height="1250" alt="Tack: sections, channels and direct messages on the left, a conversation with reactions on the right"></div></div>
   </section>
 
-  <section class="wrap block" id="features">
-    <h2><span lang="pt-BR">O dia de trabalho, sem abrir o Teams.</span><span lang="en">The day's work, without opening Teams.</span></h2>
-    <div class="grid">
-      <article class="c1"><h3><span lang="pt-BR">Conversas</span><span lang="en">Conversations</span></h3><p><span lang="pt-BR">Canais, chats, threads, reações, edição, imagens e arquivos. O que você lê aqui fica lido no Teams, e o contrário também.</span><span lang="en">Channels, chats, threads, reactions, editing, pictures and files. What you read here is read in Teams, and the other way round.</span></p></article>
-      <article class="c2"><h3><span lang="pt-BR">Rápido</span><span lang="en">Quick</span></h3><p><span lang="pt-BR">Escrito em Go, com interface própria. As conversas recentes aparecem na hora, guardadas e criptografadas no seu Mac.</span><span lang="en">Written in Go, with an interface of its own. Recent conversations show at once, kept encrypted on your Mac.</span></p></article>
-      <article class="c3"><h3><span lang="pt-BR">Cards que funcionam</span><span lang="en">Cards that work</span></h3><p><span lang="pt-BR">Os cards dos apps do Teams viram mensagens com campos e botões, e os botões respondem ao app.</span><span lang="en">Cards from Teams apps become messages with fields and buttons, and the buttons answer the app.</span></p></article>
-      <article class="c4"><h3><span lang="pt-BR">Busca e menções</span><span lang="en">Search and mentions</span></h3><p><span lang="pt-BR">Busca no servidor por pessoa, canal e data. Ache gente, canais e grupos enquanto digita.</span><span lang="en">Search the server by person, channel and date. Find people, channels and groups as you type.</span></p></article>
-      <article class="c1"><h3><span lang="pt-BR">Calendário</span><span lang="en">Calendar</span></h3><p><span lang="pt-BR">Sua agenda numa conversa: veja a semana, crie uma reunião e entre nela.</span><span lang="en">Your agenda as a conversation: see the week, create a meeting and join it.</span></p></article>
-      <article class="c2"><h3><span lang="pt-BR">Slack de verdade ao lado</span><span lang="en">Real Slack next to it</span></h3><p><span lang="pt-BR">Fala com parceiros pelo Slack? Entre no workspace deles e troque de um para o outro no mesmo app.</span><span lang="en">Partners on Slack? Sign in to their workspace and switch between the two in the same app.</span></p></article>
-    </div>
-    <div class="honest">
-      <h3><span lang="pt-BR">Ainda em construção</span><span lang="en">Still being built</span></h3>
-      <ul>
-        <li><span lang="pt-BR">Ligação de voz e vídeo com uma pessoa é nova e pouco testada. Em grupo e em reunião, câmera e tela abrem na janela web do Teams.</span><span lang="en">Voice and video with one person is new and little tested. In groups and meetings, camera and screen open in the Teams web window.</span></li>
-        <li><span lang="pt-BR">Só há versão para Mac. Windows e Linux estão no roadmap.</span><span lang="en">Mac only for now. Windows and Linux are on the roadmap.</span></li>
-        <li><span lang="pt-BR">A interface está em inglês e uma parte dos avisos em português.</span><span lang="en">The interface is in English, and some of the notices in Portuguese.</span></li>
-      </ul>
-      <p><a href="https://github.com/tackdesktop/tack/blob/main/docs/FEATURES.md"><span lang="pt-BR">A lista completa, com o que já foi testado</span><span lang="en">The full list, with what has been tried</span></a></p>
-    </div>
+  <section class="wrap nums rise">
+    <div><b>30&thinsp;ms</b><span><span lang="pt-BR">para trocar de tela, na mediana do uso real*</span><span lang="en">to switch screens, the median of real use*</span></span></div>
+    <div><b>37&thinsp;MB</b><span><span lang="pt-BR">de download. É o app inteiro</span><span lang="en">to download. That's the whole app</span></span></div>
+    <div><b>0</b><span><span lang="pt-BR">servidores nossos entre você e o Teams</span><span lang="en">servers of ours between you and Teams</span></span></div>
   </section>
 
-  <section class="wrap block" id="data">
+  <div id="see"></div>
+  <section class="wrap row rise">
+    <div class="say c1"><h2><span lang="pt-BR">⌘K, e você já está lá.</span><span lang="en">⌘K, and you're there.</span></h2><p><span lang="pt-BR">Digite duas letras e pule para a pessoa, o grupo ou o canal. Os atalhos que a sua mão já sabe funcionam aqui.</span><span lang="en">Type two letters and jump to the person, the group or the channel. The shortcuts your hands already know work here.</span></p></div>
+    <div class="win crop"><img src="img/search.webp" width="1330" height="830" alt="The quick switcher over the app: typing two letters finds people, groups and channels" loading="lazy"></div>
+  </section>
+
+  <section class="wrap row flip rise">
+    <div class="say c2"><h2><span lang="pt-BR">Threads que não se perdem.</span><span lang="en">Threads you don't lose.</span></h2><p><span lang="pt-BR">As respostas abrem ao lado, sem tirar você da conversa. Uma linha marca onde começa o que é novo.</span><span lang="en">Replies open to the side, without taking you out of the conversation. A line marks where the new ones start.</span></p></div>
+    <div class="win crop"><img src="img/thread.webp" width="1600" height="1242" alt="A thread open beside its channel" loading="lazy"></div>
+  </section>
+
+  <section class="wrap row rise">
+    <div class="say c3"><h2><span lang="pt-BR">Resolva o alerta ali mesmo.</span><span lang="en">Handle the alert right there.</span></h2><p><span lang="pt-BR">Os cards dos apps do Teams viram mensagens limpas, com campos e botões. Clicou em Reconhecer, o app do outro lado recebe.</span><span lang="en">Cards from Teams apps become clean messages, with fields and buttons. Press Acknowledge and the app on the other side hears it.</span></p></div>
+    <div class="win crop"><img src="img/cards.webp" width="1318" height="1150" alt="An alert from an app, with its fields and its buttons" loading="lazy"></div>
+  </section>
+
+  <section class="wrap row flip rise">
+    <div class="say c4"><h2><span lang="pt-BR">Só o que precisa de você.</span><span lang="en">Only what needs you.</span></h2><p><span lang="pt-BR">Menções, respostas e reações numa lista só. A conversa que você lê aqui fica lida no Teams, e o contrário também.</span><span lang="en">Mentions, replies and reactions in one list. A conversation you read here is read in Teams, and the other way round.</span></p></div>
+    <div class="win crop"><img src="img/activity.webp" width="930" height="811" alt="Activity: mentions, replies and direct messages in one list" loading="lazy"></div>
+  </section>
+
+  <section class="wrap both rise">
+    <h2><span lang="pt-BR">Parceiros no Slack, empresa no Teams. Um app.</span><span lang="en">Partners on Slack, company on Teams. One app.</span></h2>
+    <p><span lang="pt-BR">Entre também no seu Slack de verdade e troque de um para o outro no mesmo lugar, com os dois conectados.</span><span lang="en">Sign in to your real Slack too, and switch between the two in the same place, both connected.</span></p>
+    <ul class="more">
+      <li><span lang="pt-BR">Calendário e reuniões</span><span lang="en">Calendar and meetings</span></li><li><span lang="pt-BR">Busca por pessoa, canal e data</span><span lang="en">Search by person, channel and date</span></li><li><span lang="pt-BR">Arquivos e imagens</span><span lang="en">Files and pictures</span></li><li><span lang="pt-BR">Seções na barra lateral</span><span lang="en">Sidebar sections</span></li><li><span lang="pt-BR">Mensagens agendadas</span><span lang="en">Scheduled messages</span></li><li><span lang="pt-BR">Status e presença</span><span lang="en">Status and presence</span></li><li><span lang="pt-BR">Tema claro e escuro</span><span lang="en">Light and dark themes</span></li><li><span lang="pt-BR">Notificações</span><span lang="en">Notifications</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap next" id="next">
+    <h2><span lang="pt-BR">Em andamento</span><span lang="en">In progress</span></h2>
+    <p class="intro"><span lang="pt-BR">O Tack é novo e muda toda semana. É nisto que estamos agora.</span><span lang="en">Tack is new and changes every week. This is what's on the bench now.</span></p>
+    <div class="cols">
+      <article class="c2 rise"><h3><span lang="pt-BR">Pronto, em teste</span><span lang="en">Written, being tried</span></h3><ul>
+        <li><b><span lang="pt-BR">Huddle com voz e vídeo</span><span lang="en">Huddles with voice and video</span></b><span class="d"><span lang="pt-BR">Chamada com uma pessoa, com câmera e tela, dentro do app</span><span lang="en">A call with one person, with camera and screen, inside the app</span></span></li>
+        <li><b><span lang="pt-BR">Menções a grupos e canais</span><span lang="en">Group and channel mentions</span></b><span class="d"><span lang="pt-BR">@channel, @grupo e #canal, avisando no Teams</span><span lang="en">@channel, @group and #channel, heard in Teams</span></span></li>
+        <li><b><span lang="pt-BR">Mover e cancelar reunião</span><span lang="en">Move and cancel meetings</span></b><span class="d"><span lang="pt-BR">Direto pelo calendário do Tack</span><span lang="en">From Tack's own calendar</span></span></li>
+      </ul></article>
+      <article class="c1 rise"><h3><span lang="pt-BR">Em construção</span><span lang="en">Being built</span></h3><ul>
+        <li><b><span lang="pt-BR">Vídeo em grupo</span><span lang="en">Group video</span></b><span class="d"><span lang="pt-BR">Câmera e tela no huddle e na reunião. Hoje abrem na janela web do Teams</span><span lang="en">Camera and screen in huddles and meetings. Today they open in Teams' web window</span></span></li>
+        <li><b><span lang="pt-BR">Horário livre para todos</span><span lang="en">A time that suits everyone</span></b><span class="d"><span lang="pt-BR">Ao marcar a reunião, o Tack sugere quando dá</span><span lang="en">Tack suggests when, as you set up the meeting</span></span></li>
+        <li><b><span lang="pt-BR">Não lidas numa lista só</span><span lang="en">One list of unreads</span></b><span class="d"><span lang="pt-BR">Slack e Teams juntos</span><span lang="en">Slack and Teams together</span></span></li>
+      </ul></article>
+      <article class="c4 rise"><h3><span lang="pt-BR">Depois</span><span lang="en">Later</span></h3><ul>
+        <li><b>Windows</b><span class="d"><span lang="pt-BR">E Linux em seguida</span><span lang="en">And then Linux</span></span></li>
+        <li><b><span lang="pt-BR">Cards mais completos</span><span lang="en">Richer cards</span></b><span class="d"><span lang="pt-BR">Avaliações e formulários dos apps</span><span lang="en">App ratings and forms</span></span></li>
+        <li><b><span lang="pt-BR">Interface em português</span><span lang="en">The interface in Portuguese</span></b><span class="d"><span lang="pt-BR">Hoje está em inglês, com alguns avisos em português</span><span lang="en">It's in English today, with some notices in Portuguese</span></span></li>
+      </ul></article>
+    </div>
+    <p class="links"><a href="https://github.com/tackdesktop/tack/blob/main/docs/FEATURES.md"><span lang="pt-BR">Tudo o que funciona e o que já foi testado</span><span lang="en">Everything that works, and what has been tried</span></a><a href="https://github.com/tackdesktop/tack/issues/new/choose"><span lang="pt-BR">Pedir um recurso</span><span lang="en">Ask for a feature</span></a></p>
+  </section>
+
+  <section class="wrap data" id="data">
     <h2><span lang="pt-BR">Direto entre você e o Teams.</span><span lang="en">Straight between you and Teams.</span></h2>
-    <dl class="facts">
-      <div><dt><span lang="pt-BR">Sem servidor nosso</span><span lang="en">No server of ours</span></dt><dd><span lang="pt-BR">Suas mensagens não passam por ninguém além da Microsoft.</span><span lang="en">Your messages go through nobody but Microsoft.</span></dd></div>
-      <div><dt><span lang="pt-BR">Login na página da Microsoft</span><span lang="en">Sign in on Microsoft's page</span></dt><dd><span lang="pt-BR">O token fica num perfil de navegador só do Tack. O resto do app não o recebe.</span><span lang="en">The token stays in a browser profile only Tack uses. The rest of the app never gets it.</span></dd></div>
-      <div><dt><span lang="pt-BR">Relatório de erro só com o seu sim</span><span lang="en">Error reports only if you agree</span></dt><dd><span lang="pt-BR">O app pergunta uma vez. Vão quebras e tempos de abertura, nunca mensagens, nomes ou links.</span><span lang="en">The app asks once. It sends crashes and start times, never messages, names or links.</span></dd></div>
+    <dl>
+      <div><dt><span lang="pt-BR">O login é na página da Microsoft</span><span lang="en">You sign in on Microsoft's page</span></dt><dd><span lang="pt-BR">O token fica num perfil de navegador só do Tack. O resto do app não o recebe.</span><span lang="en">The token stays in a browser profile only Tack uses. The rest of the app never gets it.</span></dd></div>
+      <div><dt><span lang="pt-BR">O que fica no Mac é criptografado</span><span lang="en">What stays on the Mac is encrypted</span></dt><dd><span lang="pt-BR">As mensagens recentes, para abrir na hora. Dá para desligar e apagar.</span><span lang="en">Recent messages, to open at once. You can turn it off and delete them.</span></dd></div>
+      <div><dt><span lang="pt-BR">Relatório de erro, só com o seu sim</span><span lang="en">Error reports, only if you agree</span></dt><dd><span lang="pt-BR">Vão quebras e tempos de abertura. Nunca mensagens, nomes ou links.</span><span lang="en">Crashes and start times. Never messages, names or links.</span></dd></div>
     </dl>
     <p class="warn"><span lang="pt-BR"><b>Conta de trabalho? Fale antes com a TI ou a segurança.</b> O Tack usa os mesmos serviços internos do Teams web, com a sua conta. A Microsoft não dá suporte a isso e pode mudá-los quando quiser.</span><span lang="en"><b>A work account? Ask IT or security first.</b> Tack uses the same internal services as Teams web, with your account. Microsoft doesn't support that and may change them at any time.</span></p>
   </section>
 
-  <section class="wrap block" id="install">
-    <h2><span lang="pt-BR">Instalar</span><span lang="en">Install</span></h2>
-    <p class="intro"><span lang="pt-BR">Você precisa de um Mac (Apple Silicon ou Intel) e do Chrome, Edge ou Brave, que o Tack usa para o login. Cole no Terminal:</span><span lang="en">You need a Mac (Apple Silicon or Intel) and Chrome, Edge or Brave, which Tack uses to sign in. Paste in Terminal:</span></p>
-    <div class="cmd"><code id="cmd">curl -fsSL https://github.com/tackdesktop/tack/releases/latest/download/install.sh | bash</code><button class="btn main" type="button" id="copy"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></button></div>
-    <p class="note" id="copied" role="status"></p>
-    <ol class="steps">
-      <li><span lang="pt-BR">O comando confere o arquivo baixado e põe o Tack em <code>~/Applications</code>, sem pedir administrador.</span><span lang="en">The command checks the download and puts Tack in <code>~/Applications</code>, without asking for an administrator.</span></li>
-      <li><span lang="pt-BR">O Tack abre a página de login da Microsoft. Entre com a sua conta.</span><span lang="en">Tack opens Microsoft's sign-in page. Use your account.</span></li>
-      <li><span lang="pt-BR">Versões novas chegam pelo próprio app, assinadas.</span><span lang="en">New versions come through the app itself, signed.</span></li>
-    </ol>
-    <p class="note"><span lang="pt-BR">Prefere baixar o <a href="https://github.com/tackdesktop/tack/releases/latest">.zip</a>? O app ainda não tem certificado da Apple, então o macOS barra a primeira abertura. Libere em Ajustes do Sistema, Privacidade e Segurança, Abrir Mesmo Assim.</span><span lang="en">Rather download the <a href="https://github.com/tackdesktop/tack/releases/latest">.zip</a>? The app has no Apple certificate yet, so macOS stops the first launch. Allow it in System Settings, Privacy &amp; Security, Open Anyway.</span></p>
+  <section class="get" id="install">
+    <div class="wrap">
+      <h2><span lang="pt-BR">Um comando e pronto.</span><span lang="en">One command and you're in.</span></h2>
+      <div class="cmd"><code>curl -fsSL https://github.com/tackdesktop/tack/releases/latest/download/install.sh | bash</code><button class="btn main copy" type="button"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></button></div><p class="copied" role="status"></p>
+      <ol>
+        <li><span lang="pt-BR">Cole no Terminal. O Tack vai para <code>~/Applications</code>, sem pedir administrador.</span><span lang="en">Paste it in Terminal. Tack goes to <code>~/Applications</code>, without asking for an administrator.</span></li>
+        <li><span lang="pt-BR">Entre com a sua conta na página da Microsoft que abrir.</span><span lang="en">Sign in with your account on the Microsoft page that opens.</span></li>
+        <li><span lang="pt-BR">As versões novas chegam pelo próprio app.</span><span lang="en">New versions come through the app itself.</span></li>
+      </ol>
+      <p class="note"><span lang="pt-BR">Para Mac com Apple Silicon ou Intel, com Chrome, Edge ou Brave instalado. Se preferir o <a href="https://github.com/tackdesktop/tack/releases/latest">.zip</a>, o macOS barra a primeira abertura, porque o app ainda não tem certificado da Apple. Libere em Ajustes do Sistema, Privacidade e Segurança, Abrir Mesmo Assim.</span><span lang="en">For Macs with Apple Silicon or Intel, with Chrome, Edge or Brave installed. If you rather take the <a href="https://github.com/tackdesktop/tack/releases/latest">.zip</a>, macOS stops the first launch, as the app has no Apple certificate yet. Allow it in System Settings, Privacy &amp; Security, Open Anyway.</span></p>
+    </div>
   </section>
 
-  <section class="wrap block" id="news">
+  <section class="wrap news" id="news">
     <h2><span lang="pt-BR">Novidades</span><span lang="en">What's new</span></h2>
     <div id="releases"><p class="note"><a href="https://github.com/tackdesktop/tack/blob/main/CHANGELOG.md"><span lang="pt-BR">Ver o que mudou em cada versão</span><span lang="en">See what changed in each version</span></a></p></div>
   </section>
 
-  <section class="wrap block join">
-    <h2><span lang="pt-BR">Ajude a melhorar.</span><span lang="en">Help make it better.</span></h2>
-    <p class="intro"><span lang="pt-BR">Testar um recurso novo na sua conta e contar o que aconteceu já é uma contribuição. Em português ou inglês, sem dados reais nas issues.</span><span lang="en">Trying a new feature on your account and saying what happened is already a contribution. In English or Portuguese, with no real data in issues.</span></p>
-    <div class="actions">
-      <a class="btn main" href="https://github.com/tackdesktop/tack/issues/new/choose"><span lang="pt-BR">Contar um problema</span><span lang="en">Report a problem</span></a>
-      <a class="btn quiet" href="https://github.com/tackdesktop/tack/blob/main/CONTRIBUTING.md"><span lang="pt-BR">Como contribuir</span><span lang="en">How to contribute</span></a>
-      <a class="btn quiet" href="https://github.com/tackdesktop/tack/blob/main/docs/ROADMAP.md">Roadmap</a>
-    </div>
+  <section class="wrap join">
+    <h2><span lang="pt-BR">Feito por quem usa.</span><span lang="en">Made by the people who use it.</span></h2>
+    <p class="intro"><span lang="pt-BR">Testar um recurso na sua conta e contar o que aconteceu já é contribuir. Em português ou inglês.</span><span lang="en">Trying a feature on your account and saying what happened is already contributing. In English or Portuguese.</span></p>
+    <div class="actions"><a class="btn main" href="https://github.com/tackdesktop/tack"><span lang="pt-BR">Ver no GitHub</span><span lang="en">See it on GitHub</span></a><a class="btn quiet" href="https://github.com/tackdesktop/tack/blob/main/CONTRIBUTING.md"><span lang="pt-BR">Como contribuir</span><span lang="en">How to contribute</span></a><a class="btn quiet" href="https://github.com/tackdesktop/tack/blob/main/docs/ROADMAP.md">Roadmap</a></div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p><span lang="pt-BR">O Tack não tem ligação com Microsoft, Slack ou Salesforce, donas das próprias marcas. Feito em cima do <a href="https://github.com/some-du6e/clack">Clack</a>, com o que o <a href="https://github.com/danieldaeschle/rusty-teams">Rusty Teams</a> descobriu.</span><span lang="en">Tack isn't affiliated with Microsoft, Slack or Salesforce, whose trademarks are theirs. Built on <a href="https://github.com/some-du6e/clack">Clack</a>, with what <a href="https://github.com/danieldaeschle/rusty-teams">Rusty Teams</a> found out.</span></p>
+  <p><span lang="pt-BR">* Mediana de 61 trocas de tela medidas no dia a dia de quem desenvolve, num Mac com Apple M4. As telas desta página são do app de verdade, com empresa e pessoas inventadas.</span><span lang="en">* The median of 61 switches measured in its developer's daily use, on an Apple M4 Mac. The pictures here are of the real app, with a made-up company and people.</span></p>
+  <p><span lang="pt-BR">O Tack não tem ligação com Microsoft, Slack ou Salesforce, donas das próprias marcas. Construído sobre o <a href="https://github.com/some-du6e/clack">Clack</a>.</span><span lang="en">Tack isn't affiliated with Microsoft, Slack or Salesforce, whose trademarks are theirs. Built on <a href="https://github.com/some-du6e/clack">Clack</a>.</span></p>
   <p><a href="https://github.com/tackdesktop/tack/blob/main/LICENSE">MIT</a> · <a href="https://github.com/tackdesktop/tack/blob/main/SECURITY.md"><span lang="pt-BR">Segurança</span><span lang="en">Security</span></a> · <span lang="pt-BR">Fonte Inter, licença OFL</span><span lang="en">Inter typeface, OFL license</span></p>
 </footer>
 </body>

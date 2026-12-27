@@ -15,7 +15,7 @@ function show() {
   if (!releases.length) return;
   const day = (iso) => new Date(iso).toLocaleDateString(root.lang, { day: "numeric", month: "short", year: "numeric" });
   const last = releases[0];
-  document.getElementById("version").textContent = pick(`Versão ${last.tag_name.slice(1)}, de ${day(last.published_at)}. Código aberto, não oficial.`, `Version ${last.tag_name.slice(1)}, ${day(last.published_at)}. Open source, unofficial.`);
+  document.getElementById("version").textContent = pick(`Versão ${last.tag_name.slice(1)}, de ${day(last.published_at)}. Grátis e de código aberto, não oficial.`, `Version ${last.tag_name.slice(1)}, ${day(last.published_at)}. Free and open source, unofficial.`);
   document.getElementById("releases").replaceChildren(...releases.slice(0, 6).map((r) => {
     const link = el("a", r.tag_name.slice(1));
     link.href = r.html_url;
@@ -42,16 +42,25 @@ document.getElementById("lang").addEventListener("click", () => {
   kept(next);
   speak(next);
 });
-document.getElementById("copy").addEventListener("click", async () => {
-  const code = document.getElementById("cmd"), said = document.getElementById("copied");
-  try {
-    await navigator.clipboard.writeText(code.textContent);
-    said.textContent = pick("Copiado. Cole no Terminal e aperte Enter.", "Copied. Paste it in Terminal and press Enter.");
-  } catch {
-    getSelection().selectAllChildren(code);
-    said.textContent = pick("Aperte ⌘C para copiar.", "Press ⌘C to copy.");
-  }
-});
+for (const box of document.querySelectorAll(".cmd")) {
+  const code = box.querySelector("code"), said = box.nextElementSibling;
+  box.querySelector(".copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      said.textContent = pick("Copiado. Cole no Terminal e aperte Enter.", "Copied. Paste it in Terminal and press Enter.");
+    } catch {
+      getSelection().selectAllChildren(code);
+      said.textContent = pick("Aperte ⌘C para copiar.", "Press ⌘C to copy.");
+    }
+  });
+}
+if ("IntersectionObserver" in window) {
+  root.classList.add("js");
+  const seen = new IntersectionObserver((list) => {
+    for (const e of list) if (e.isIntersecting) { e.target.classList.add("on"); seen.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rise").forEach((n) => seen.observe(n));
+}
 fetch("https://api.github.com/repos/tackdesktop/tack/releases?per_page=6")
   .then((r) => (r.ok ? r.json() : []))
   .then((list) => { releases = list.filter((r) => !r.draft && !r.prerelease); show(); })
